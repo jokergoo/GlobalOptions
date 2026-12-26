@@ -347,3 +347,20 @@ test_that("test ADD", {
 	expect_that(opt$d, is_identical_to(1))
 	expect_that(opt$e, is_identical_to("a"))
 })
+
+#### test .DollarNames
+opt = set_opt(
+	alpha = 1,
+	beta = 2,
+	gamma = list(.value = 3, .visible = FALSE)
+)
+test_that("test .DollarNames completion and R < 4.3.0 compatibility", {
+	expect_that(utils::.DollarNames(opt, ""), is_identical_to(c("alpha", "beta")))
+	expect_that(utils::.DollarNames(opt, "^a"), is_identical_to("alpha"))
+	imps = getNamespaceImports("GlobalOptions")
+	utils_imports = unlist(imps[names(imps) == "utils"], use.names = FALSE)
+	expect_that("findMatches" %in% utils_imports, is_identical_to(FALSE))
+
+	opt_hidden = set_opt(hidden = list(.value = 1, .visible = FALSE))
+	expect_that(utils::.DollarNames(opt_hidden, ""), is_identical_to(character(0)))
+})
