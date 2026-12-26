@@ -478,10 +478,10 @@ names.GlobalOptionsFun = function(x) {
 #' @export
 #' @details
 #' The `.DollarNames` method makes the option object looks like a list that it allows option name completion after `$` (by double clicking the "enter/return" key).
-#' @importFrom utils .DollarNames findMatches
+#' @importFrom utils .DollarNames
 .DollarNames.GlobalOptionsFun = function(x, pattern = "") {
 	lt = x()
-	findMatches(pattern, names(lt))
+	.DollarNames(lt, pattern)
 }
 
 
